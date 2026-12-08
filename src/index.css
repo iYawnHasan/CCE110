@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #101214;
+  --color-surface: #171B20;
+  --color-surface-elevated: #1E242B;
+  --color-border-hairline: #2A323D;
+  --color-paper: #F2F0E8;
+  --color-paper-muted: #E3DFD3;
+  --color-ink: #141619;
+  --color-analog-blue: #9BB8CE;
+  --color-analog-mist: #C8DCEB;
+  --color-lime-mark: #D4F833;
+  --color-muted-text: #97A3B0;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: #ECEAE4;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    letter-spacing: 0.008em;
+    background-image:
+      radial-gradient(rgba(155, 184, 206, 0.045) 1px, transparent 0),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.015) 0%, transparent 28%);
+    background-size: 28px 28px, 100% 100%;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile zine paper inset card without synthetic gradients */
+.zine-paper {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image: radial-gradient(rgba(20, 22, 25, 0.055) 0.75px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Subtle masking-tape corner strip for Polaroid frames */
+.zine-tape-clear {
+  background-color: rgba(226, 232, 240, 0.34);
+  backdrop-filter: blur(2px);
+}
+
+/* Editorial highlighter mark echoing Ayaan's Core 1 Remix */
+.highlighter-bar {
+  background-color: var(--color-lime-mark);
+  color: var(--color-ink);
+  padding: 0.12rem 0.5rem;
+  display: inline-block;
+  font-weight: 600;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Signal & Self — CCE 110 Interactive Field Guide",
+  "description": "An interactive UCSD CCE 110 field guide for incoming transfer students by Ayaan Hasan, connecting Core Assignment 1 (Positionality Remix) and Core Assignment 2 (Radiohead's OK Computer) through critical community engagement frameworks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
