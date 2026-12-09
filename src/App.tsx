@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArtifactView } from './components/ArtifactView';
 import { ConnectionsView } from './components/ConnectionsView';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -51,23 +51,56 @@ export default function App() {
     return ['overview'];
   });
 
-  const navigate = useCallback((view: ViewId) => {
-    setActiveView(view);
+  const hasMountedRef = useRef(false);
+
+  const scrollToTopSmooth = useCallback(() => {
     try {
-      if (window.location.hash !== `#${view}`) {
-        window.history.pushState(null, '', `#${view}`);
-      }
-    } catch {
-      try {
-        window.location.hash = view;
-      } catch {
-        // Ignore history/hash restrictions inside sandboxed iframes
-      }
-    }
-    try {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     } catch {
       window.scrollTo(0, 0);
+    }
+  }, []);
+
+  const navigate = useCallback(
+    (view: ViewId) => {
+      if (view === activeView) {
+        scrollToTopSmooth();
+        return;
+      }
+      setActiveView(view);
+      try {
+        if (window.location.hash !== `#${view}`) {
+          window.history.pushState(null, '', `#${view}`);
+        }
+      } catch {
+        try {
+          window.location.hash = view;
+        } catch {
+          // Ignore history/hash restrictions inside sandboxed iframes
+        }
+      }
+    },
+    [activeView, scrollToTopSmooth]
+  );
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      scrollToTopSmooth();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeView, scrollToTopSmooth]);
+
+  useEffect(() => {
+    try {
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+    } catch {
+      // Ignore history restrictions inside sandboxed iframes
     }
   }, []);
 
@@ -85,12 +118,15 @@ export default function App() {
   }, [activeView]);
 
   useEffect(() => {
-    const onHashChange = () => {
+    const syncViewFromLocation = () => {
       setActiveView(getViewFromHash());
-      window.scrollTo(0, 0);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncViewFromLocation);
+    window.addEventListener('popstate', syncViewFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncViewFromLocation);
+      window.removeEventListener('popstate', syncViewFromLocation);
+    };
   }, []);
 
   useEffect(() => {
