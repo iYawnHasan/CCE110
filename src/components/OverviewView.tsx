@@ -39,7 +39,7 @@ const ROADMAP_STEPS: {
     kicker: 'Core 1 & Core 2',
     title: 'Connections',
     summary:
-      'A closer look at how my background shaped what I noticed in OK Computer, along with a reference overview of all six CCE 110 lenses.',
+      'A closer look at how my background shaped what I noticed in OK Computer, along with an overview of some CCE 110 lenses.',
     actionLabel: 'View Connections',
   },
 ];
